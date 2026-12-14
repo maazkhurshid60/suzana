@@ -21,8 +21,8 @@ export const home: PageContent = {
       type: 'prose',
       heading: 'A collaborative approach to architectural construction',
       body: [
-        'Building an architecturally complex custom residence requires continuous alignment between the drawings, the field engineering, and the trades on site. From our offices in St. Helena, Gar Rector & Associates works in direct partnership with independent architecture firms and estate owners throughout Napa Valley.',
-        'Gar coordinates structural problem-solving and design decisions directly with project architects, while our dedicated lead foremen direct daily site operations. We do not alter design intent. Our role is to navigate the physical constraints of the site and execute the drawings with structural discipline.',
+        `Every custom home starts with a client's vision and an architect's drawings. Our job is to bring both to life on the site. From our office in St. Helena, Gar Rector & Associates builds custom homes for clients throughout Napa Valley, working in close partnership with their architects.`,
+        `Gar trained in architecture before choosing to build. He respects design intent, but a build is never a straight line. When something on paper won't work in the field, we bring it to the table early, solve it together with the client and architect, and Gar makes the final call on how it gets built. Our lead foremen run each site day to day, so the work stays on track and the details get done right.`,
       ],
     },
     {
@@ -56,12 +56,12 @@ export const home: PageContent = {
       items: [
         {
           title: 'Custom Home Building',
-          text: 'Ground-up residential construction for complex hillside and valley parcels, executed with strict drawing fidelity.',
+          text: `Ground-up residential construction on Napa Valley's hillsides, valley floors and in-town parcels. Built true to the design and solved for the realities of the site.`,
           href: '/services/custom-home-building/',
         },
         {
-          title: 'Luxury Home Remodeling',
-          text: 'Full structural rebuilds, foundation re-engineering, and deep estate modernizations within existing zoning footprints.',
+          title: 'Remodels & Renovations',
+          text: `Whole-home remodels, additions and structural rebuilds. We bring an existing house up to the standard of a new one.`,
           href: '/services/luxury-home-remodeling/',
         },
         {
@@ -71,7 +71,7 @@ export const home: PageContent = {
         },
         {
           title: 'In-House Custom Millwork',
-          text: 'Architectural cabinetry, wall paneling, and custom joinery built inside our own St. Helena workshop.',
+          text: `Architectural cabinetry, paneling and custom woodwork built in our own St. Helena shop, so the finish work meets the same standard as the build.`,
           href: '/services/custom-cabinetry/',
         },
       ],

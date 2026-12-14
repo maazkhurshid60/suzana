@@ -65,8 +65,8 @@ export const howWeWork: PageContent = {
       type: 'prose',
       heading: 'Why we limit active builds to five or six',
       body: [
-        'Many contracting firms treat growth as their primary business metric, scaling project counts by adding layers of junior project managers. At Gar Rector & Associates, we have deliberately declined that model for thirty-five years.',
-        'A truly boutique building experience cannot be delivered at scale. Limiting our active portfolio to five or six residences ensures that Gar personally walks your job site, answers your design calls, and maintains intimate knowledge of every foundation, frame, and millwork detail carrying his name.',
+        `Gar Rector & Associates has grown a lot since 1991, and along the way we found that limiting our active portfolio to five or six builds lets every relationship stay personal: with our clients and their architects, our local trade partners, and the city and county staff we've known for decades.`,
+        `At that size, your project stays in Gar's hands, backed by your lead foreman and our St. Helena office. Gar is on your site, answers your design calls, and knows your project inside and out, from the first site walk to the final walkthrough.`
       ],
     },
     {
