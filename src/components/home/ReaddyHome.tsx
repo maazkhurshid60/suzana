@@ -244,7 +244,7 @@ function Approach({ block, photo, n }: { block: Of<'prose'>; photo?: Project['ph
         <Reveal className="order-1 lg:order-2">
           <Label n={n} text="Our approach" dark />
           <SplitHeading text={block.heading} dark />
-          {block.body?.map((p, i) => <Paragraph key={i} para={p} className={`${i ? 'mt-4' : 'mt-7 md:text-lg'} text-base leading-relaxed text-white/70`} />)}
+          {block.body?.map((p, i) => <Paragraph key={i} para={p} className={`${i ? 'mt-4' : 'mt-7'} text-base leading-relaxed text-white/70`} />)}
           {block.subsections?.length ? (
             <ul className="mt-9 space-y-6">
               {block.subsections.map((s) => (
