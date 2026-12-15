@@ -70,7 +70,7 @@ function About({ block, photo, n }: { block: Of<'prose'>; photo?: Project['photo
         <Reveal>
           <Label n={n} text="About us" />
           <SplitHeading text={block.heading} />
-          {block.body?.map((p, i) => <Paragraph key={i} para={p} className={`${i ? 'mt-4' : 'mt-7 md:text-lg'} text-base leading-relaxed text-muted`} />)}
+          {block.body?.map((p, i) => <Paragraph key={i} para={p} className={`${i ? 'mt-4' : 'mt-7'} text-base leading-relaxed text-muted`} />)}
           <Link href="/how-we-work/" className={`${pill} mt-9 bg-ink text-white hover:bg-ink-soft`}>
             How we work
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

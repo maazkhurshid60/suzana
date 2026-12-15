@@ -44,7 +44,11 @@ export async function Footer() {
         <div className="grid gap-14 lg:grid-cols-[1.2fr_2fr] lg:gap-24">
           <div>
             <Image src={chrome.logo.src} alt={chrome.logo.alt} width={chrome.logo.width} height={chrome.logo.height} className="h-14 w-auto invert" />
-            <p className="mt-8 max-w-xs font-heading text-[1.75rem] font-light leading-snug text-paper">{chrome.footerNote || business.legalName}</p>
+            <p className="mt-8 max-w-xs font-heading text-[1.75rem] font-light leading-snug text-paper">
+              <Link href="/st-helena-custom-home-builder/" className="transition-colors hover:text-bronze-light">
+                {chrome.footerNote || business.legalName}
+              </Link>
+            </p>
           </div>
 
           <div
