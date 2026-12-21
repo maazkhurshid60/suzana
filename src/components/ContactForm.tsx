@@ -104,6 +104,12 @@ export function ContactForm({ stages, phone }: { stages: string[]; phone: string
           </select>
         </div>
         <div>
+          <label htmlFor="referral" className={label}>
+            Who referred you? <span className="normal-case tracking-normal text-muted">(optional)</span>
+          </label>
+          <input id="referral" name="referral" maxLength={200} className={field} />
+        </div>
+        <div>
           <label htmlFor="notes" className={label}>
             Anything else worth knowing
           </label>

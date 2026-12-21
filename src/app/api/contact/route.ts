@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-const FIELDS = ['name', 'phone', 'email', 'location', 'stage', 'notes'] as const;
+const FIELDS = ['name', 'phone', 'email', 'location', 'stage', 'referral', 'notes'] as const;
 
 /**
  * Receives the contact form and forwards it as JSON to CONTACT_WEBHOOK_URL
