@@ -35,7 +35,7 @@ export default async function WorkPage() {
         <div className="mx-auto w-full max-w-site px-5 pb-14 pt-14 md:px-10 md:pb-20 md:pt-20">
           <p className="eyebrow">Our work</p>
           <div className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-20">
-            <h1 className="text-[clamp(3rem,6.5vw,6rem)] font-light leading-[1] text-ink">Custom homes, built as drawn.</h1>
+            <h1 className="text-[clamp(3rem,6.5vw,6rem)] font-light leading-[1] text-ink">Custom homes, rebuilds and estates across Napa Valley</h1>
             <p className="max-w-md text-base leading-relaxed text-muted md:text-lg">
               Custom homes, rebuilds and estates across Napa Valley and Sonoma County, each built from the architect’s drawings.
             </p>
