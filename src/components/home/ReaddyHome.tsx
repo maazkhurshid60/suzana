@@ -63,7 +63,7 @@ function Marquee({ words }: { words: string[] }) {
   );
 }
 
-function About({ block, photo, n }: { block: Of<'prose'>; photo?: Project['photo']; n: number }) {
+function About({ block, photo, place, n }: { block: Of<'prose'>; photo?: Project['photo']; place?: string; n: number }) {
   return (
     <section id="about" className="bg-paper py-20 md:py-28">
       <div className={`${wrap} grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-20`}>
@@ -82,10 +82,12 @@ function About({ block, photo, n }: { block: Of<'prose'>; photo?: Project['photo
               <Image src={photo.src} alt={photo.alt ?? ''} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
             </div>
-            <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full border border-white/30 bg-black/35 px-4 py-2 backdrop-blur-sm md:left-6 md:top-6">
-              <MapPin className="h-4 w-4 text-white" />
-              <span className="font-label text-xs font-medium tracking-wide text-white">St. Helena, CA</span>
-            </div>
+            {place && (
+              <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full border border-white/30 bg-black/35 px-4 py-2 backdrop-blur-sm md:left-6 md:top-6">
+                <MapPin className="h-4 w-4 text-white" />
+                <span className="font-label text-xs font-medium tracking-wide text-white">{place}, CA</span>
+              </div>
+            )}
             <Link href="/work/" className={`${pill} absolute bottom-5 right-5 bg-white px-6 py-3 text-ink hover:bg-white/90 md:bottom-6 md:right-6`}>
               Our work
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -281,7 +283,10 @@ export async function ReaddyHome({ page, chrome }: { page: PageContent; chrome: 
   return (
     <>
       <Marquee words={marquee} />
-      {prose[0] && <About block={prose[0]} photo={photoOf(ranked[1]) ?? photoOf(ranked[0])} n={++n} />}
+      {prose[0] && (() => {
+        const shown = photoOf(ranked[1]) ? ranked[1] : ranked[0];
+        return <About block={prose[0]} photo={photoOf(shown)} place={shown?.location} n={++n} />;
+      })()}
       {offerings && <Services block={offerings} n={++n} />}
       <Gallery projects={ranked} n={++n} />
       {projects && <Projects block={projects} n={++n} />}
