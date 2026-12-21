@@ -138,6 +138,13 @@ export const project = defineType({
     defineField({ name: 'architect', type: 'string', description: 'Shown under the project name, for example "Scott Bechtle".' }),
     defineField({ name: 'kind', title: 'Type of project', type: 'string', description: 'For example "Private residence" or "Estate rebuild".' }),
     defineField({
+      name: 'underConstruction',
+      title: 'Under construction',
+      type: 'boolean',
+      initialValue: false,
+      description: 'Shows an "Under construction" label and "In progress" in place of the completion year.',
+    }),
+    defineField({
       name: 'description',
       title: 'Project page description',
       type: 'text',

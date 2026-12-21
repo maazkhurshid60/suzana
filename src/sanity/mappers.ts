@@ -29,6 +29,7 @@ type SanityProject = {
   slug?: { current?: string };
   architect?: string;
   kind?: string;
+  underConstruction?: boolean;
   description?: string;
   gallery?: (SanityImageSource & { asset?: unknown; alt?: string; caption?: string })[];
   permissionOnFile?: boolean;
@@ -112,6 +113,7 @@ export function project(doc: SanityProject): Project {
     slug: doc.slug?.current || undefined,
     architect: doc.architect || undefined,
     kind: doc.kind || undefined,
+    underConstruction: Boolean(doc.underConstruction),
     // Blank lines in the dashboard field separate paragraphs.
     description: doc.description?.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean),
     gallery: (doc.gallery ?? [])

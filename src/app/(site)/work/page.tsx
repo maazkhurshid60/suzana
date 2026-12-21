@@ -27,8 +27,9 @@ export function generateMetadata() {
 export default async function WorkPage() {
   // Projects with the fullest galleries lead; the first three are featured.
   const projects = (await getProjects()).filter(isPublishable).sort((a, b) => (b.gallery?.length ?? 0) - (a.gallery?.length ?? 0) || Number(hasPhoto(b.photo)) - Number(hasPhoto(a.photo)));
-  const featured = projects.slice(0, 3);
-  const rest = projects.slice(3);
+  // A project without a write-up stays off the featured list until it has one.
+  const featured = projects.filter((p) => p.description?.length).slice(0, 3);
+  const rest = projects.filter((p) => !featured.includes(p));
   return (
     <>
       <section className="bg-paper pt-[86px]">

@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   // This app sits inside the folder of the original Vite site, which has its own lockfile.
   turbopack: { root: __dirname },
+  async redirects() {
+    return [{ source: '/work/cabernet-lane-residence/', destination: '/work/heaven-sent-acres/', statusCode: 301 }];
+  },
   images: {
     remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io' }],
   },

@@ -45,6 +45,7 @@ export type Project = {
   architect?: string;
   /** For example "Private residence". */
   kind?: string;
+  underConstruction?: boolean;
   /** The longer write-up on the project's page, one entry per paragraph. */
   description?: string[];
   /** Further photos, shown as a gallery on the project's page. */

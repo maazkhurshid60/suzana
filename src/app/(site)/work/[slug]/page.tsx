@@ -36,13 +36,14 @@ export default async function ProjectPage({ params }: Props) {
   const others = (await getProjects()).filter((p) => isPublishable(p) && p.slug);
   const next = others[(others.findIndex((p) => p.id === project.id) + 1) % others.length];
   const cover = hasPhoto(project.photo) ? project.photo : undefined;
-  const details = [project.location, project.architect, project.kind, project.year].filter(Boolean);
+  const building = project.underConstruction;
+  const details = [project.location, project.architect, project.kind, building ? 'Under construction' : project.year].filter(Boolean);
   const specs = (
     [
       ['Architect', project.architect],
       ['Builder', 'Gar Rector & Associates'],
       ['Location', project.location],
-      ['Completed', project.year],
+      building ? ['Status', 'In progress'] : ['Completed', project.year],
     ] as [string, string | undefined][]
   ).filter((s): s is [string, string] => Boolean(s[1]));
 
