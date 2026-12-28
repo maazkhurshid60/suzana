@@ -30,6 +30,7 @@ type SanityProject = {
   architect?: string;
   kind?: string;
   underConstruction?: boolean;
+  hidden?: boolean;
   description?: string;
   gallery?: (SanityImageSource & { asset?: unknown; alt?: string; caption?: string })[];
   permissionOnFile?: boolean;
@@ -156,7 +157,7 @@ function block(b: SanityBlock): Block | null {
         heading: b.heading,
         image: photo(b.photo),
         items: (b.items ?? [])
-          .filter((i: SanityBlock) => i.project)
+          .filter((i: SanityBlock) => i.project && !i.project.hidden)
           .map((i: SanityBlock) => ({ project: project(i.project), text: i.text, draft: Boolean(i.draft) })),
         cta: link(b.cta),
         flags: notes(b.reviewNotes),

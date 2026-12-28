@@ -53,10 +53,10 @@ export async function getPage(path: string): Promise<PageContent | null> {
   return localPages.find((p) => p.path === path) ?? null;
 }
 
-/** Every project, newest first. The pages filter out the ones without written permission. */
+/** Every project, newest first, minus the ones marked Hidden. The pages filter out the ones without written permission. */
 export const getProjects = cache(async (): Promise<Project[]> => {
   if (await sanityHasPages()) {
-    const docs = (await fetchSanity('*[_type == "project"] | order(year desc, name asc)')) as SanityProject[];
+    const docs = (await fetchSanity('*[_type == "project" && hidden != true] | order(year desc, name asc)')) as SanityProject[];
     return docs.map(project);
   }
   return Object.values(localProjects);

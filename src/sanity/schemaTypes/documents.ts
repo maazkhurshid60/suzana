@@ -145,6 +145,13 @@ export const project = defineType({
       description: 'Shows an "Under construction" label and "In progress" in place of the completion year.',
     }),
     defineField({
+      name: 'hidden',
+      title: 'Hidden',
+      type: 'boolean',
+      initialValue: false,
+      description: 'Takes the project off the public site: its page, the project lists and the sitemap.',
+    }),
+    defineField({
       name: 'description',
       title: 'Project page description',
       type: 'text',
